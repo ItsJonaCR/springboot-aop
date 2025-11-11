@@ -10,14 +10,22 @@ import org.springframework.web.bind.annotation.RestController;
 import com.jonathan.springboot.app.aop.springboot_aop.services.GreetingService;
 
 @RestController
-public class GreetingController { 
+public class GreetingController {
 
     @Autowired
     private GreetingService greetingService;
 
     @GetMapping("/greeting")
-    public ResponseEntity<?> greeting () {
+    public ResponseEntity<?> greeting() {
 
-        return ResponseEntity.ok(Collections.singletonMap("greeting", greetingService.sayHello("Jonathan", "how are you")));
+        return ResponseEntity
+                .ok(Collections.singletonMap("greeting", greetingService.sayHello("Jonathan", "how are you")));
+    }
+
+    @GetMapping("/greeting-error")
+    public ResponseEntity<?> greetingError() {
+
+        return ResponseEntity
+                .ok(Collections.singletonMap("greeting", greetingService.sayHelloError("Jonathan", "how are you")));
     }
 }
